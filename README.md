@@ -7,6 +7,7 @@ A domain-agnostic, multiplayer **3D hippo marble choosing game** and **Hold-then
 | Package | Description | Runtime Dependencies |
 | --- | --- | --- |
 | [`@pond-pick/3d`](./packages/pond-3d) | Framework-agnostic Three.js 3D hippo marble engine (procedural hippos, 5 glass/band finishes, ripple water shader, caustics, WebAudio, 2D circle physics, auto FPS tiering, hover hit-testing). | `three` only |
+| [`@pond-pick/embed`](./packages/pond-embed) | **Stateless, zero-backend embeddable widget** (`<pond-action-bowl>` Shadow-DOM Web Component + single-file `pond-action-bowl.js` bundle) for collecting **Sign-up**, **Send a message**, and **Stripe Donation** action cards on any webpage. | `@pond-pick/3d` only |
 | [`@pond-pick/core`](./packages/pond-core) | Pure TypeScript Hold-then-Confirm choosing engine (`pool → held → claimed \| spit \| expired \| cancelled`), dynamic claim field validation, pluggable `RuleHooks`, privacy-filtered views, starter presets, and 3 transports (`LocalTransport` with `BroadcastChannel` + Pass-and-Play, `WebSocketTransport`, adaptive `HttpPollingTransport`). | **Zero** |
 | [`@pond-pick/cloudflare`](./packages/pond-cloudflare) | Cloudflare Worker + single-threaded SQLite Durable Object (`BowlDO`) with Hibernatable WebSockets, zero-race commits, per-device reclaim rate limiting, and optional `ADMIN_TOKEN` gating. | `@pond-pick/core` |
 | [`@pond-pick/web`](./apps/web) | Standalone multi-page Vite app & interactive playground: Landing + 4 instant offline/Pass-and-Play presets, guided Bowl Builder (`/create`), Player 3D Bowl + accessible List fallback (`/play`), and Host Dashboard (`/host`). | All 3 packages |
@@ -33,6 +34,39 @@ npx wrangler secret put ADMIN_TOKEN --config apps/web/wrangler.jsonc
 Local / Pass-and-Play bowls always remain open and work completely offline.
 
 ## Using the Packages Directly
+
+### 0. Drop-in Stateless Webpage Embed (`@pond-pick/embed`)
+
+No login, no server, no state saved — visitors catch marbles right away to collect **Sign up**, **Send a message** (`mailto:` / `sms:` + one-click Copy), and **Stripe Donation** action cards. Use `/embed-builder` to customize visually and generate either snippet:
+
+**Option A — Single-file `<script>` Web Component (Shadow DOM isolated):**
+
+```html
+<script src="https://your-domain/pond-action-bowl.js" defer></script>
+<pond-action-bowl>
+  <script type="application/json">
+    {
+      "title": "Ways to pitch in",
+      "actions": [
+        { "title": "Saturday Cleanup", "category": "signup", "tag": "Sat 9 AM", "url": "https://example.org/signup" },
+        { "title": "Email Organizers", "category": "message", "mailto": "hello@example.org", "subject": "Count me in!", "body": "I'd love to help." },
+        { "title": "Sponsor a Tool Kit", "category": "donate", "tag": "$25", "url": "https://buy.stripe.com/..." }
+      ]
+    }
+  </script>
+</pond-action-bowl>
+```
+
+**Option B — Hosted `<iframe>` Embed (`/embed#cfg=...`):**
+
+```html
+<iframe
+  src="https://your-domain/embed#cfg=<base64url-config>"
+  title="Ways to pitch in"
+  style="width:100%;min-height:680px;border:0;border-radius:12px;"
+  loading="lazy"
+></iframe>
+```
 
 ### 1. Embed only the 3D Hippo Bowl (`@pond-pick/3d`)
 

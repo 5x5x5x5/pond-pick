@@ -14,6 +14,8 @@ export default defineConfig({
         play: page('play.html'),
         host: page('host.html'),
         create: page('create.html'),
+        embed: page('embed.html'),
+        'embed-builder': page('embed-builder.html'),
       },
     },
   },

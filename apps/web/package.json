@@ -6,6 +6,7 @@
   "dependencies": {
     "@pond-pick/core": "0.1.0",
     "@pond-pick/3d": "0.1.0",
+    "@pond-pick/embed": "0.1.0",
     "@pond-pick/cloudflare": "0.1.0"
   },
   "scripts": {

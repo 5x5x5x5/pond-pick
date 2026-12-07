@@ -10,8 +10,9 @@
   <nav class="topbar">
     <a class="brand" href="/">🦛 Pond Pick</a>
     <div class="nav-links">
-      <a href="/create">Build a bowl</a>
-      <a href="/play#local:potluck">Try Potluck Demo</a>
+      <a href="/embed-builder">Embeddable Action Bowl</a>
+      <a href="/create">Multiplayer Bowl</a>
+      <a href="/play#local:potluck">Potluck Demo</a>
     </div>
   </nav>
 
@@ -20,8 +21,9 @@
       <h1 style="margin-top:0">A multiplayer choosing bowl for anything</h1>
       <p>Turn potlucks, volunteer shifts, household chores, or team bug bashes into a playful, zero-friction 3D marble bowl. Players lunge to catch marbles into a temporary hold tray, inspect details, and confirm what they want to claim — with real-time collision handling and an accessible list view.</p>
       <div class="actions">
-        <a class="btn" href="/create">Build a custom bowl</a>
-        <a class="btn secondary" href="/play#local:potluck">Play instant demo</a>
+        <a class="btn" href="/embed-builder">Embeddable Action Bowl</a>
+        <a class="btn secondary" href="/create">Build a multiplayer bowl</a>
+        <a class="btn quiet" href="/play#local:potluck">Try multiplayer demo</a>
       </div>
     </section>
 
@@ -39,6 +41,10 @@
     <section>
       <h2>Built as composable packages</h2>
       <div class="grid-cards">
+        <div class="card" style="margin:0">
+          <h3 style="margin-top:0"><code>@pond-pick/embed</code></h3>
+          <p class="muted small">Stateless, zero-backend Shadow-DOM Web Component (<code>&lt;pond-action-bowl&gt;</code>) and iframe embed for Sign-ups, Messages, and Stripe Donations.</p>
+        </div>
         <div class="card" style="margin:0">
           <h3 style="margin-top:0"><code>@pond-pick/3d</code></h3>
           <p class="muted small">Framework-agnostic Three.js 3D hippo marble engine: 5 procedural glass/band finishes, ripple water shader, WebAudio, 2D physics, auto FPS tiering, and hover hit-testing.</p>

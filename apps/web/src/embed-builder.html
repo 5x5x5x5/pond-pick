@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embeddable Action Bowl Builder — Pond Pick</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="wide">
+  <nav class="topbar">
+    <a class="brand" href="/">🦛 Pond Pick</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/embed" target="_blank" rel="noopener noreferrer">Open standalone iframe</a>
+      <a href="/create">Multiplayer bowl builder</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>Embeddable Action Bowl</h1>
+    <p class="muted">Stateless, zero-backend hippo selection widget for any webpage. Visitors catch marbles right away to collect <strong>Sign-up</strong>, <strong>Send a message</strong>, and <strong>Stripe Donation</strong> action cards — no login, no server, no saved history.</p>
+
+    <section class="card hero-card">
+      <h2 style="border:0;padding:0;margin-top:0">Live preview</h2>
+      <p class="muted small" style="margin-bottom:.75rem">Try dragging to aim and releasing to lunge — edits you make below update this widget live.</p>
+      <pond-action-bowl id="preview-bowl"></pond-action-bowl>
+    </section>
+
+    <section class="card">
+      <h2 style="border:0;padding:0;margin-top:0">1. Widget settings</h2>
+      <div class="grid-cards">
+        <label>Heading (optional) <input id="emb-title" type="text" maxlength="80"></label>
+        <label>Subtitle (optional) <input id="emb-subtitle" type="text" maxlength="180"></label>
+      </div>
+      <div class="actions" style="margin-top:.2rem">
+        <label class="inline"><input id="emb-visitors" type="checkbox" checked> Playful AI visitor hippos</label>
+        <label class="inline">Starting hippo color <input id="emb-color" type="color" value="#5b8fa3" style="margin:0"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <h2 style="border:0;padding:0;margin:0">2. Action marbles (<span id="act-count">0</span>)</h2>
+        <div class="actions" style="margin-top:0">
+          <button type="button" id="add-signup" class="secondary">+ ✍️ Sign up</button>
+          <button type="button" id="add-message" class="secondary">+ 💌 Message</button>
+          <button type="button" id="add-donate" class="secondary">+ 💛 Donate</button>
+        </div>
+      </div>
+      <div id="action-list" style="margin-top:.6rem"></div>
+    </section>
+
+    <section class="card hero-card">
+      <h2 style="border:0;padding:0;margin-top:0">3. Copy embed snippet</h2>
+      <div class="filter-bar">
+        <button type="button" id="tab-script" class="chip active">&lt;script&gt; Web Component (Shadow DOM)</button>
+        <button type="button" id="tab-iframe" class="chip">&lt;iframe&gt; Embed</button>
+        <a id="open-embed" class="btn quiet" href="/embed" target="_blank" rel="noopener noreferrer" style="min-height:36px;padding:.25rem .75rem;font-size:.88rem">Open live iframe URL ↗</a>
+      </div>
+      <textarea id="snippet" readonly style="min-height:13rem;margin-top:.5rem"></textarea>
+      <div class="actions" id="copy-slot"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./embed-builder.ts"></script>
+</body>
+</html>

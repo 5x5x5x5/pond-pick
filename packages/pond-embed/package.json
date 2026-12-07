@@ -1,0 +1,18 @@
+{
+  "name": "@pond-pick/embed",
+  "version": "0.1.0",
+  "description": "Stateless, zero-backend embeddable 3D hippo action bowl widget (<pond-action-bowl>) for sign-ups, messages, and Stripe donations",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pond-pick/3d": "0.1.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  }
+}
