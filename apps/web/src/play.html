@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pond Pick</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="/">🦛 Pond Pick</a>
+    <div class="nav-links" id="nav-links">
+      <a href="/create">Build a bowl</a>
+    </div>
+  </nav>
+
+  <header style="padding-top:.4rem">
+    <h1 id="title">Pond Pick</h1>
+    <p id="subtitle" class="muted"></p>
+  </header>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <main id="main">
+    <p id="error" role="alert"></p>
+    <div id="passplay" class="passplay-bar" hidden></div>
+    <div id="instructions-banner"></div>
+
+    <section id="join" hidden aria-labelledby="join-h">
+      <h2 id="join-h">Join the bowl</h2>
+      <form id="join-form" class="card">
+        <label>Your name
+          <input name="name" type="text" required maxlength="40" autocomplete="given-name" placeholder="e.g. Maya">
+        </label>
+        <fieldset id="goal-fieldset" hidden></fieldset>
+        <fieldset>
+          <legend>Pick a color for your hippo</legend>
+          <div id="join-swatches" class="swatch-picker"></div>
+          <input type="hidden" name="color" id="join-color" value="#5b8fa3">
+        </fieldset>
+        <label>Contact (optional — visible only to the host)
+          <input name="contact" type="text" maxlength="100" autocomplete="off" placeholder="e.g. email or phone">
+        </label>
+        <div id="join-msg" role="alert" class="msg"></div>
+        <button type="submit">Join the bowl</button>
+      </form>
+
+      <details id="reclaim-details" class="card">
+        <summary style="cursor:pointer;font-weight:600">Joined before on another device? Sign back in</summary>
+        <form id="reclaim-form">
+          <p class="muted small">Enter your 3-word come-back phrase (spaces or dashes both work), or open your personal link.</p>
+          <label>3-word come-back phrase
+            <input name="code" type="text" required maxlength="60" autocomplete="off" placeholder="e.g. maple-otter-river">
+          </label>
+          <div id="reclaim-msg" role="alert" class="msg"></div>
+          <button type="submit" class="secondary">Sign back in</button>
+        </form>
+      </details>
+    </section>
+
+    <div id="game" hidden>
+      <section aria-labelledby="pond-h">
+        <div class="pond-header">
+          <h2 id="pond-h" style="border:0;padding:0;margin:0">The bowl</h2>
+          <details>
+            <summary class="chip" style="list-style:none;cursor:pointer">Options</summary>
+            <div class="card" style="margin-top:.45rem">
+              <div class="actions" style="margin-top:0">
+                <button type="button" id="howto" class="quiet">How to play</button>
+                <button type="button" id="edit-profile" class="quiet">Edit my hippo</button>
+              </div>
+              <label class="pond-only">Graphics quality
+                <select id="tier">
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                  <option value="list">List only</option>
+                </select>
+              </label>
+              <label class="inline pond-only"><input type="checkbox" id="calm"> Calm mode (half speed)</label>
+              <label class="inline pond-only"><input type="checkbox" id="mute"> Mute sound</label>
+            </div>
+          </details>
+        </div>
+
+        <button type="button" id="mode" aria-pressed="false" class="secondary mode-bar">Just show me the list</button>
+        <p id="pond-note" class="muted small"></p>
+        <div id="profile-panel" hidden></div>
+
+        <div id="pond" class="pond" hidden>
+          <div id="pond-canvas" class="pond-canvas"></div>
+          <div id="pond-hover" class="hud-hover" role="tooltip" hidden></div>
+          <div class="pond-hud" aria-label="Bowl controls and marble key">
+            <div class="hud-top">
+              <div id="key" class="hud-key-slot"></div>
+              <div class="hud-quick">
+                <button type="button" id="hud-mute" class="hud-btn hud-icon" aria-pressed="false" aria-label="Mute sound" title="Mute sound">🔊</button>
+                <button type="button" id="hud-howto" class="hud-btn hud-icon" aria-label="How to play" title="How to play">?</button>
+              </div>
+            </div>
+            <div class="hud-bottom">
+              <div id="pond-hud-info" class="hud-info"></div>
+              <div class="hud-actions">
+                <button type="button" id="hud-spit-all" class="hud-btn hud-spit-all" hidden>Spit all</button>
+                <button type="button" id="stir" class="hud-btn hud-stir" title="Stir the bowl (S)">
+                  <span class="hud-swirl" aria-hidden="true">↻</span>
+                  <span>Stir</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tray-bar"></div>
+        <div id="filters" class="filter-bar"></div>
+        <div id="list" hidden></div>
+      </section>
+
+      <section id="tray-sec" aria-labelledby="tray-h">
+        <h2 id="tray-h">Your tray</h2>
+        <div id="tray"></div>
+      </section>
+
+      <section id="claims-sec" aria-labelledby="claims-h">
+        <h2 id="claims-h">Your confirmed picks</h2>
+        <div id="claims"></div>
+      </section>
+
+      <section aria-labelledby="return-h">
+        <h2 id="return-h">Coming back later</h2>
+        <div id="return-box"></div>
+      </section>
+
+      <section aria-labelledby="others-h">
+        <h2 id="others-h">Other players</h2>
+        <div id="others"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./play.ts"></script>
+</body>
+</html>

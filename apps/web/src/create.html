@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build a Bowl — Pond Pick</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="wide">
+  <nav class="topbar">
+    <a class="brand" href="/">🦛 Pond Pick</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/play#local:potluck">Try Potluck Demo</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>Build a choosing bowl</h1>
+    <p class="muted">Start from a template or craft your own categories, marble finishes, tray claim fields, and items. Launch instantly as a local / Pass-and-Play bowl or create a live multiplayer link.</p>
+
+    <div id="preset-bar" class="filter-bar"></div>
+
+    <div class="card">
+      <h2 style="border:0;padding:0;margin-top:0">1. Bowl basics &amp; rules</h2>
+      <div class="grid-cards">
+        <label>Title <input id="cfg-title" type="text" maxlength="80" required></label>
+        <label>Subtitle (optional) <input id="cfg-subtitle" type="text" maxlength="160"></label>
+      </div>
+      <label>Instructions shown to players (optional)
+        <input id="cfg-instructions" type="text" maxlength="400">
+      </label>
+      <div class="grid-cards">
+        <label>Hold timer (seconds in tray)
+          <input id="cfg-hold" type="number" min="30" max="3600" value="300">
+        </label>
+        <label>Max held in tray per player
+          <input id="cfg-max-held" type="number" min="1" max="20" value="8">
+        </label>
+        <label>Max confirmed claims per player (blank = unlimited)
+          <input id="cfg-max-claims" type="number" min="1" max="100" placeholder="Unlimited">
+        </label>
+      </div>
+      <div style="margin-top:.4rem">
+        <label class="inline"><input id="cfg-visitors" type="checkbox" checked> Include friendly AI visitor hippos when fewer than 3 players are online</label>
+        <label class="inline"><input id="cfg-cancel" type="checkbox" checked> Allow players to cancel &amp; return marbles</label>
+        <label class="inline"><input id="cfg-urgent-cancel" type="checkbox" checked> Mark cancelled marbles urgent (glowing)</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <h2 style="border:0;padding:0;margin:0">2. Categories &amp; marble styles</h2>
+        <button type="button" id="add-cat" class="secondary">+ Add category</button>
+      </div>
+      <p class="muted small">Each category controls a marble’s color, icon, and 3D glass/band finish.</p>
+      <div id="cat-list"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <h2 style="border:0;padding:0;margin:0">3. Tray confirmation fields</h2>
+        <button type="button" id="add-field" class="secondary">+ Add field</button>
+      </div>
+      <p class="muted small">Fields players fill out in their tray when confirming a marble (leave empty for one-click confirm).</p>
+      <div id="field-list"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <h2 style="border:0;padding:0;margin:0">4. Items in the bowl (<span id="item-count">0</span>)</h2>
+        <button type="button" id="add-item" class="secondary">+ Add marble</button>
+      </div>
+      <details style="margin:.5rem 0">
+        <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Quick bulk paste (one item per line)</summary>
+        <div style="margin-top:.5rem">
+          <textarea id="bulk-text" placeholder="Setup tables&#10;Bring ice&#10;Welcome desk"></textarea>
+          <div class="actions">
+            <select id="bulk-cat" style="width:auto"></select>
+            <button type="button" id="bulk-add" class="secondary">Add lines as marbles</button>
+          </div>
+        </div>
+      </details>
+      <div id="item-list"></div>
+    </div>
+
+    <div class="card hero-card">
+      <h2 style="border:0;padding:0;margin-top:0">5. Launch your bowl</h2>
+      <div id="admin-box" hidden>
+        <label>Server admin token (required by this server to create hosted multiplayer bowls)
+          <input id="admin-token" type="password" autocomplete="off" placeholder="Enter ADMIN_TOKEN">
+        </label>
+      </div>
+      <div id="create-msg" class="msg" role="alert"></div>
+      <div class="actions">
+        <button type="button" id="launch-local">Launch Local / Pass-and-Play Bowl</button>
+        <button type="button" id="launch-remote" class="warm">Create Live Multiplayer Bowl</button>
+      </div>
+      <div id="created-links" hidden style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)"></div>
+    </div>
+  </main>
+
+  <script type="module" src="./create.ts"></script>
+</body>
+</html>

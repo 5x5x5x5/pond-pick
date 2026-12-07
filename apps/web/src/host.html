@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Host Dashboard — Pond Pick</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="wide">
+  <nav class="topbar">
+    <a class="brand" href="/">🦛 Pond Pick</a>
+    <div class="nav-links" id="nav-links">
+      <a href="/create">Build a bowl</a>
+    </div>
+  </nav>
+
+  <header style="padding-top:.4rem">
+    <h1 id="title">Host Dashboard</h1>
+    <p id="subtitle" class="muted"></p>
+  </header>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <main>
+    <p id="error" role="alert"></p>
+
+    <div id="host-app" hidden>
+      <div id="stats" class="stat-grid"></div>
+
+      <section>
+        <h2>Links &amp; export</h2>
+        <div id="links-box" class="card"></div>
+      </section>
+
+      <section>
+        <h2>Drop a new marble into the bowl</h2>
+        <form id="add-form" class="card">
+          <div class="builder-row" style="background:transparent;border:0;padding:0;margin:0">
+            <label>Label <input name="label" type="text" required maxlength="80" placeholder="e.g. Bring extra napkins"></label>
+            <label>Category <select name="categoryId" id="add-cat"></select></label>
+            <label>Short tag <input name="tag" type="text" maxlength="24" placeholder="optional"></label>
+            <label>Size
+              <select name="size">
+                <option value="normal">Normal</option>
+                <option value="small">Small</option>
+              </select>
+            </label>
+            <label class="inline"><input name="urgent" type="checkbox"> Urgent glow</label>
+            <button type="submit">Drop marble</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <h2>All marbles &amp; claims</h2>
+        <div id="items-table" class="card table-wrap"></div>
+      </section>
+
+      <section>
+        <h2>Players (<span id="player-count">0</span>)</h2>
+        <div id="players-box" class="card table-wrap"></div>
+      </section>
+
+      <section>
+        <h2>Recent activity</h2>
+        <div id="events-box" class="card"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./host.ts"></script>
+</body>
+</html>

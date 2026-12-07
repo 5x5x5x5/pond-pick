@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pond Pick — Turn any group sign-up into a calm 3D hippo marble game</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="/">🦛 Pond Pick</a>
+    <div class="nav-links">
+      <a href="/create">Build a bowl</a>
+      <a href="/play#local:potluck">Try Potluck Demo</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="card hero-card" style="margin-top:1.1rem">
+      <h1 style="margin-top:0">A multiplayer choosing bowl for anything</h1>
+      <p>Turn potlucks, volunteer shifts, household chores, or team bug bashes into a playful, zero-friction 3D marble bowl. Players lunge to catch marbles into a temporary hold tray, inspect details, and confirm what they want to claim — with real-time collision handling and an accessible list view.</p>
+      <div class="actions">
+        <a class="btn" href="/create">Build a custom bowl</a>
+        <a class="btn secondary" href="/play#local:potluck">Play instant demo</a>
+      </div>
+    </section>
+
+    <section id="recent-sec" hidden>
+      <h2>Jump back in</h2>
+      <div id="recent"></div>
+    </section>
+
+    <section>
+      <h2>Try an instant playground (works offline &amp; across 2 browser tabs)</h2>
+      <p class="muted small">Pick any template below to launch a local bowl immediately. Open the same URL in a second tab to race yourself in real time, or use the built-in Pass-and-Play switcher on one screen.</p>
+      <div id="presets" class="grid-cards"></div>
+    </section>
+
+    <section>
+      <h2>Built as composable packages</h2>
+      <div class="grid-cards">
+        <div class="card" style="margin:0">
+          <h3 style="margin-top:0"><code>@pond-pick/3d</code></h3>
+          <p class="muted small">Framework-agnostic Three.js 3D hippo marble engine: 5 procedural glass/band finishes, ripple water shader, WebAudio, 2D physics, auto FPS tiering, and hover hit-testing.</p>
+        </div>
+        <div class="card" style="margin:0">
+          <h3 style="margin-top:0"><code>@pond-pick/core</code></h3>
+          <p class="muted small">Pure TypeScript Hold-then-Confirm state machine, dynamic claim field validation, pluggable rule hooks, and Local/WebSocket/HTTP transports.</p>
+        </div>
+        <div class="card" style="margin:0">
+          <h3 style="margin-top:0"><code>@pond-pick/cloudflare</code></h3>
+          <p class="muted small">Single-threaded SQLite Durable Object backend with Hibernatable WebSockets, zero-race commits, and per-device reclaim rate limiting.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./home.ts"></script>
+</body>
+</html>

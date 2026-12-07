@@ -1,0 +1,9 @@
+// Cloudflare Worker + Durable Object deployment config for Pond Pick.
+{
+  "name": "pond-pick",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "BOWL", "class_name": "BowlDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BowlDO"] }]
+}
